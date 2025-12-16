@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fandob Voice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PÁGINA 1 - HOME -->
+<div class="container active" id="home">
+    <h1>Fandob Voice</h1>
+    <p>¡Crea tu portafolio y hazte conocer!</p>
+    <button onclick="showPage('login')">Ingresar como creador</button>
+    <button onclick="showPage('login')">Ingresar como invitado</button>
+</div>
+
+<!-- PÁGINA 2 - LOGIN -->
+<div class="container" id="login">
+    <h2>Inicio de sesión</h2>
+    <p>¡Bienvenido nuevo actor o actriz de voz!</p>
+
+    <input id="loginEmail" type="email" placeholder="Correo electrónico">
+    <input id="loginPassword" type="password" placeholder="Contraseña">
+
+    <button onclick="login()">INGRESAR</button>
+
+    <div class="link">
+        ¿No tienes cuenta?
+        <button class="small" onclick="showPage('register')">CREA AQUÍ</button>
+    </div>
+</div>
+
+<!-- PÁGINA 3 - REGISTRO -->
+<div class="container" id="register">
+    <h2>Crear cuenta</h2>
+    <p>Crea una cuenta, ¡tú también puedes hacer un doblaje!</p>
+
+    <input id="registerEmail" type="email" placeholder="Correo electrónico">
+    <input id="registerPassword" type="password" placeholder="Contraseña">
+
+    <button onclick="createAccount()">CREAR</button>
+
+    <!-- SIMULACIÓN CONFIRMACIÓN -->
+    <button class="small" onclick="confirmEmail()">SIMULAR CONFIRMACIÓN EMAIL</button>
+
+    <div class="link">
+        ¿Ya tienes cuenta?
+        <button class="small" onclick="showPage('login')">INICIA SESIÓN</button>
+    </div>
+</div>
+
+<!-- PÁGINA 4 - PERFIL (VISTA) -->
+<div class="container wide" id="profile-view">
+    <div class="header">
+        <h2>Perfil de creador</h2>
+        <button class="small" onclick="showPage('home')">CERRAR SESIÓN</button>
+    </div>
+
+    <div class="profile">
+        <div class="left">
+            <div class="avatar"></div>
+            <input type="text" placeholder="Nombre del creador" disabled>
+        </div>
+
+        <div class="center">
+            <input type="text" placeholder="Enlace a TikTok" disabled>
+            <input type="text" placeholder="Enlace a IG" disabled>
+            <input type="text" placeholder="Enlace a YT" disabled>
+        </div>
+
+        <div class="right">
+            <textarea disabled>
+Que tenga opción de edición de texto, formato, cursiva, mayúscula y formato de texto justificado, izquierda, derecha y centrado.
+            </textarea>
+        </div>
+    </div>
+
+    <h3>Portafolio</h3>
+
+    <div class="portfolio">
+        <div class="audios">
+            <input type="text" value="Audio 1 - MAX 1 MIN" disabled>
+            <input type="text" value="Audio 2 - MAX 1 MIN" disabled>
+            <input type="text" value="Audio 3 - MAX 1 MIN" disabled>
+        </div>
+
+        <div class="videos">
+            <div class="video-box">Video 1</div>
+            <div class="video-box">Video 2</div>
+            <div class="video-box">Video 3</div>
+        </div>
+    </div>
+
+    <p class="note">
+        Al darle click a EDITAR automáticamente permitirá editar y su edición cambiará al Guardar Cambios
+    </p>
+
+    <button onclick="showPage('profile-edit')">EDITAR</button>
+</div>
+
+<!-- PÁGINA 5 - PERFIL (EDICIÓN) -->
+<div class="container wide" id="profile-edit">
+    <h2>Perfil de creador</h2>
+    <p class="note">Obligatorio el nombre y poner al menos un enlace</p>
+
+    <div class="profile">
+        <div class="left">
+            <div class="avatar"></div>
+            <input type="text" placeholder="Nombre editable">
+        </div>
+
+        <div class="center">
+            <input type="text" placeholder="Enlace a TikTok">
+            <input type="text" placeholder="Enlace a IG">
+            <input type="text" placeholder="Enlace a YT">
+        </div>
+
+        <div class="right">
+            <textarea placeholder="Descripción editable"></textarea>
+        </div>
+    </div>
+
+    <h3>Portafolio</h3>
+
+    <div class="portfolio">
+        <div class="audios">
+            <input type="text" value="Audio 1 - MAX 1 MIN">
+            <input type="text" value="Audio 2 - MAX 1 MIN">
+            <input type="text" value="Audio 3 - MAX 1 MIN">
+        </div>
+
+        <div class="videos">
+            <div class="video-box">Video 1</div>
+            <div class="video-box">Video 2</div>
+            <div class="video-box">Video 3</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button onclick="showPage('profile-view')">GUARDAR CAMBIOS</button>
+        <button class="cancel" onclick="showPage('profile-view')">CANCELAR</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
